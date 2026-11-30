@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Activity,
@@ -7,9 +7,10 @@ import {
   ArrowRight,
   Award,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Droplets,
   Dumbbell,
-  ExternalLink,
   Heart,
   Leaf,
   Scale,
@@ -235,8 +236,8 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
 }) => {
   const [autoScrollNext, setAutoScrollNext] = useState(true);
   const [heroImgError, setHeroImgError] = useState(false);
-  const [spotlightIdx, setSpotlightIdx] = useState(1);
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [spotlightIdx, setSpotlightIdx] = useState(0);
+  const [spotlightPaused, setSpotlightPaused] = useState(false);
   const questionRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const showcaseProducts = useMemo(() => {
@@ -250,6 +251,19 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
       .filter((p): p is FeedProduct => Boolean(p));
     return picked.length === 3 ? picked : products.slice(0, 3);
   }, [products]);
+
+  useEffect(() => {
+    if (embedMode || spotlightPaused || showcaseProducts.length <= 1) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setSpotlightIdx((prev) => (prev + 1) % showcaseProducts.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [embedMode, spotlightPaused, showcaseProducts.length]);
 
   const activeStep = steps[currentStepIndex] ?? steps[0];
   const stepQuestions = questions.filter((q) => q.stepId === activeStep.id);
@@ -294,42 +308,38 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
     }
   };
 
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * 14, y: ny * 10 });
-  };
-
   const horseDisplayName = answers.horseName?.trim();
-  const spotlightLabels = ['Denní rovnováha', 'Citlivý žaludek', 'Svaly a výkon'];
+  const spotlightLabels = ['Denní rovnováha bez GMO', 'Šetrné k žaludku a bez obilovin', 'Podpora svalové hmoty a výkonu'];
+  const activeSpotlight = showcaseProducts[spotlightIdx] ?? showcaseProducts[0];
 
   return (
     <div className={embedMode ? 'py-5 bg-white' : 'pb-20'}>
-      {/* Interactive Dynamic Hero Stage */}
+      {/* Sophisticated Editorial Hero Split */}
       {!embedMode ? (
-        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-7 sm:pt-10 pb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left Copy + Quick-Start Archetype Tiles */}
-            <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
-              <div className="text-xs font-mono uppercase tracking-wider text-[#E65D0E] font-semibold">
-                Výživový konfigurátor · Saint Jan s.r.o.
+        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            {/* Left Copy & Architectural Quick-Start Presets */}
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
+              <div className="space-y-3">
+                <div className="text-xs font-mono tracking-wider uppercase text-[#E65D0E] font-semibold">
+                  Výživová poradna · Saint Jan s.r.o.
+                </div>
+                <h1 className="font-display text-4xl sm:text-[46px] font-bold text-[#000100] tracking-tight leading-[1.08] [text-wrap:balance]">
+                  Výživa koně sestavená{' '}
+                  <span className="text-[#E65D0E]">přesně na míru</span>
+                </h1>
+                <p className="text-[15px] sm:text-base text-[#383838] leading-relaxed max-w-lg">
+                  Během dvou minut zohledníme kondici, zátěž i zdravotní omezení vašeho koně a vybereme vhodné krmivo ze sortimentu VOERMEESTERS, MASTERS a VENTE.
+                </p>
               </div>
-              <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#000100] tracking-tight leading-[1.1] [text-wrap:balance]">
-                Namíchejte koni krmivo{' '}
-                <span className="text-[#E65D0E]">přesně na míru</span>
-              </h1>
-              <p className="text-base text-[#383838] leading-relaxed max-w-xl">
-                Žádný suchý dotazník — sledujte v reálném čase, jak se podle kondice, zátěže a citlivosti vybírají ta pravá nizozemská krmiva VOERMEESTERS, MASTERS a VENTE.
-              </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={scrollToForm}
                   className="group inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-sm font-semibold text-white bg-[#E65D0E] hover:bg-[#EE8906] transition-colors cursor-pointer"
                 >
-                  <span>Spustit konfigurátor</span>
+                  <span>Sestavit krmný plán</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
                 <button
@@ -341,183 +351,127 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                 </button>
               </div>
 
-              {/* Quick-Start Archetypes for Instant Playful Entry */}
-              <div className="pt-2 space-y-2">
+              {/* Refined Quick-Start Archetype Rows */}
+              <div className="pt-2 space-y-2.5 border-t border-[#E7DED9]">
                 <div className="text-xs font-medium text-[#626262]">
-                  Nebo vyzkoušejte rychlý start podle typu koně:
+                  Rychlý start podle zaměření koně
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {QUICK_ARCHETYPES.map((arch) => {
-                    const Icon = arch.icon;
-                    return (
-                      <motion.button
-                        key={arch.id}
-                        type="button"
-                        whileHover={{ y: -2 }}
-                        whileTap={{ scale: 0.98 }}
-                        transition={{ duration: 0.14 }}
-                        onClick={() => onApplyPreset(arch.answers, arch.targetStepIndex)}
-                        className="group flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-[#E7DED9] hover:border-[#E65D0E] text-left transition-colors cursor-pointer"
-                      >
-                        <span className="w-8 h-8 rounded-lg bg-[#F5EBEA] group-hover:bg-[#E65D0E] text-[#E65D0E] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
-                          <Icon className="w-4 h-4" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {QUICK_ARCHETYPES.map((arch) => (
+                    <button
+                      key={arch.id}
+                      type="button"
+                      onClick={() => onApplyPreset(arch.answers, arch.targetStepIndex)}
+                      className="group flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-[#E7DED9] hover:border-[#000100] text-left transition-colors cursor-pointer"
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold text-[#000100] truncate">
+                          {arch.title}
                         </span>
-                        <span className="min-w-0">
-                          <span className="block text-xs font-semibold text-[#000100] truncate">
-                            {arch.title}
-                          </span>
-                          <span className="block text-[11px] text-[#626262] truncate">
-                            {arch.subtitle}
-                          </span>
+                        <span className="block text-[11px] text-[#626262] truncate mt-0.5">
+                          {arch.subtitle}
                         </span>
-                      </motion.button>
-                    );
-                  })}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#8F6C59] group-hover:text-[#E65D0E] group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive Layered Equine & Packshot Fan Stage */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+            {/* Right Column: Full-Bleed Editorial Equine Photograph + Minimal Formula Bar */}
+            <div className="lg:col-span-6">
               <div
-                onMouseMove={handleHeroMouseMove}
-                onMouseLeave={() => setParallax({ x: 0, y: 0 })}
-                className="relative flex-1 min-h-[360px] sm:min-h-[410px] rounded-2xl bg-gradient-to-br from-[#F5EBEA] via-[#FFF6EB] to-[#F5EBEA] border border-[#E7DED9] p-5 sm:p-6 overflow-hidden flex flex-col justify-between"
+                onMouseEnter={() => setSpotlightPaused(true)}
+                onMouseLeave={() => setSpotlightPaused(false)}
+                className="group relative h-full min-h-[380px] sm:min-h-[450px] rounded-2xl overflow-hidden border border-[#E7DED9] bg-[#242424] shadow-sm"
               >
-                {/* Dynamic Kinetic SVG Stride Curves */}
-                <svg
-                  viewBox="0 0 500 320"
-                  fill="none"
-                  aria-hidden="true"
-                  className="absolute inset-0 w-full h-full pointer-events-none opacity-60"
-                >
-                  <path
-                    d="M-30 250 C 120 190, 260 280, 530 130"
-                    stroke="#E65D0E"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.22"
+                {!heroImgError ? (
+                  <img
+                    src="/src/assets/images/hero_equestrian_editorial_1796043988321.jpg"
+                    alt="Kůň v optimální kondici na ranní pastvě — výživová poradna krmeniprokone.cz"
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgError(true)}
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
-                  <path
-                    d="M-20 285 C 150 220, 310 300, 540 165"
-                    stroke="#EE8906"
-                    strokeWidth="1.2"
-                    strokeDasharray="6 6"
-                    strokeOpacity="0.3"
-                  />
-                  <circle cx="420" cy="70" r="95" fill="#E65D0E" fillOpacity="0.06" />
-                </svg>
-
-                {/* Back Editorial Tilted Equine Photo Window */}
-                <motion.div
-                  animate={{
-                    x: parallax.x * -0.4,
-                    y: parallax.y * -0.4,
-                  }}
-                  transition={{ type: 'spring', stiffness: 180, damping: 20 }}
-                  className="relative w-[86%] sm:w-[82%] h-48 sm:h-56 rounded-2xl overflow-hidden border border-white/80 shadow-md -rotate-2 origin-bottom-left bg-[#8F6C59]/20"
-                >
-                  {!heroImgError ? (
-                    <img
-                      src="https://cdn.myshoptet.com/usr/www.krmeniprokone.cz/user/banners/carousel-lg.jpg?69d31737"
-                      alt="Výživa koní VOERMEESTERS, MASTERS a VENTE — krmeniprokone.cz"
-                      referrerPolicy="no-referrer"
-                      onError={() => setHeroImgError(true)}
-                      className="w-full h-full object-cover object-center scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center p-6 text-center text-sm font-medium text-[#8F6C59]">
-                      Mistři ve výrobě kvalitního krmiva · krmeniprokone.cz
-                    </div>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-xs">
-                    <span className="font-semibold drop-shadow-xs">
-                      Originální nizozemské receptury bez GMO
-                    </span>
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#383838] to-[#1A1D1B] flex items-center justify-center p-8 text-center text-sm text-[#F5EBEA]">
+                    Výživová poradna krmeniprokone.cz · VOERMEESTERS, MASTERS a VENTE
                   </div>
-                </motion.div>
+                )}
 
-                {/* Foreground Fanned Interactive Real Packshot Cards */}
-                <motion.div
-                  animate={{
-                    x: parallax.x * 0.55,
-                    y: parallax.y * 0.55,
-                  }}
-                  transition={{ type: 'spring', stiffness: 180, damping: 22 }}
-                  className="relative z-10 -mt-14 sm:-mt-16 pt-2 grid grid-cols-3 gap-2.5 sm:gap-3.5 items-end"
-                >
-                  {showcaseProducts.map((prod, idx) => {
-                    const isFocused = idx === spotlightIdx;
-                    const restRotation = idx === 0 ? -4 : idx === 2 ? 4 : 0;
-                    const restTranslateY = idx === 1 ? -6 : 4;
+                {/* Measured scrim for crisp contrast on bottom bar */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
 
-                    return (
-                      <motion.button
-                        key={prod.id}
+                {/* Single Refined Interactive Formula Spotlight Bar */}
+                {activeSpotlight && (
+                  <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 z-10">
+                    <div className="rounded-xl bg-white/95 backdrop-blur-md border border-white/80 p-3 sm:p-3.5 shadow-lg flex items-center justify-between gap-3">
+                      <button
                         type="button"
-                        onMouseEnter={() => setSpotlightIdx(idx)}
-                        onClick={() => onInspectProduct(prod)}
-                        animate={{
-                          rotate: isFocused ? 0 : restRotation,
-                          y: isFocused ? -12 : restTranslateY,
-                          scale: isFocused ? 1.05 : 0.96,
-                        }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                        className={`group text-left rounded-xl bg-white border p-2.5 sm:p-3 transition-shadow cursor-pointer ${
-                          isFocused
-                            ? 'border-[#E65D0E] shadow-lg z-20'
-                            : 'border-[#E7DED9] shadow-sm z-10'
-                        }`}
+                        onClick={() => onInspectProduct(activeSpotlight)}
+                        className="flex items-center gap-3.5 min-w-0 flex-1 text-left cursor-pointer group/prod"
                       >
-                        <div className="aspect-[4/3] rounded-lg bg-white flex items-center justify-center p-1.5 overflow-hidden">
-                          <img
-                            src={prod.imageUrl}
-                            alt={prod.name}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
-                          />
+                        <div className="w-14 h-14 rounded-lg bg-white border border-[#E7DED9] p-1 shrink-0 overflow-hidden flex items-center justify-center">
+                          <AnimatePresence mode="wait">
+                            <motion.img
+                              key={activeSpotlight.id}
+                              src={activeSpotlight.imageUrl}
+                              alt={activeSpotlight.name}
+                              referrerPolicy="no-referrer"
+                              initial={{ opacity: 0, scale: 0.94 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0, scale: 0.94 }}
+                              transition={{ duration: 0.18 }}
+                              className="w-full h-full object-contain"
+                            />
+                          </AnimatePresence>
                         </div>
-                        <div className="mt-2 space-y-0.5">
-                          <div className="text-[10px] font-mono text-[#E65D0E] font-semibold truncate">
-                            {prod.brand}
-                          </div>
-                          <div className="text-xs font-bold text-[#000100] truncate leading-snug">
-                            {prod.name
-                              .replace('VOERMEESTERS ', '')
-                              .replace('VENTE ', '')
-                              .replace('MASTERS ', '')}
-                          </div>
-                          <div className="flex items-center justify-between text-[11px] font-mono text-[#626262] tabular-nums pt-0.5">
-                            <span>{prod.priceCzk.toLocaleString('cs-CZ')} Kč</span>
-                            <ExternalLink className="w-3 h-3 text-[#E65D0E] opacity-70 group-hover:opacity-100" />
-                          </div>
-                        </div>
-                      </motion.button>
-                    );
-                  })}
-                </motion.div>
-              </div>
 
-              {/* Interactive Spotlight Switcher Below Stage */}
-              <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F5EBEA] border border-[#E7DED9]">
-                {showcaseProducts.map((prod, idx) => {
-                  const active = idx === spotlightIdx;
-                  return (
-                    <button
-                      key={prod.id}
-                      type="button"
-                      onClick={() => setSpotlightIdx(idx)}
-                      className={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap truncate cursor-pointer ${
-                        active
-                          ? 'bg-white text-[#000100] shadow-2xs'
-                          : 'text-[#626262] hover:text-[#000100]'
-                      }`}
-                    >
-                      {spotlightLabels[idx]}
-                    </button>
-                  );
-                })}
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[11px] font-medium text-[#E65D0E] truncate">
+                            {spotlightLabels[spotlightIdx] ?? activeSpotlight.brand}
+                          </div>
+                          <div className="text-sm font-bold text-[#000100] group-hover/prod:text-[#E65D0E] transition-colors truncate">
+                            {activeSpotlight.name}
+                          </div>
+                          <div className="text-xs font-mono text-[#626262] tabular-nums">
+                            {activeSpotlight.priceCzk.toLocaleString('cs-CZ')} Kč · {activeSpotlight.packageWeightKg} kg
+                          </div>
+                        </div>
+                      </button>
+
+                      {/* Minimal Pager Controls */}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="hidden sm:inline font-mono text-[11px] text-[#626262] tabular-nums mr-1">
+                          {spotlightIdx + 1}/{showcaseProducts.length}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSpotlightIdx(
+                              (prev) => (prev - 1 + showcaseProducts.length) % showcaseProducts.length
+                            )
+                          }
+                          aria-label="Předchozí krmivo"
+                          className="w-8 h-8 rounded-lg border border-[#E7DED9] bg-white hover:border-[#000100] text-[#000100] inline-flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSpotlightIdx((prev) => (prev + 1) % showcaseProducts.length)
+                          }
+                          aria-label="Další krmivo"
+                          className="w-8 h-8 rounded-lg border border-[#E7DED9] bg-white hover:border-[#000100] text-[#000100] inline-flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
