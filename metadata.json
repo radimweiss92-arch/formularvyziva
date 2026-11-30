@@ -1,0 +1,6 @@
+{
+  "name": "Krmení pro koně — Výživový dotazník a doporučení krmiva",
+  "description": "Interaktivní krmný dotazník s pravidlovým vyhodnocením, bezpečnostními kontrolami a správou katalogu pro e-shop krmeniprokone.cz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
