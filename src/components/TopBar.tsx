@@ -75,13 +75,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             Ukázkový scénář
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('admin')}
-            className={`${navLinkClass(activeTab === 'admin')} cursor-pointer`}
-          >
-            Shoptet & pravidla
-          </button>
         </nav>
 
         {/* Zone 3: 1 primary action */}
@@ -142,16 +135,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             className="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-[#242424] hover:bg-[#FBF7F8]"
           >
             Ukázkový scénář
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onNavigate('admin');
-              setMobileOpen(false);
-            }}
-            className="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-[#242424] hover:bg-[#FBF7F8]"
-          >
-            Shoptet & pravidla
           </button>
           <button
             type="button"

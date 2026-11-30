@@ -49,7 +49,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E7DED9]">
           <span className="text-xs font-mono text-[#626262] uppercase tracking-wider">
             {product
-              ? `krmeniprokone.cz · Price ID ${product.shoptetPriceId ?? product.shoptetCode}`
+              ? `krmeniprokone.cz · Kód ${product.shoptetCode}`
               : 'Kategorie krmeniprokone.cz'}
           </span>
           <button

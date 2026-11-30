@@ -55,7 +55,12 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('questionnaire');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('admin') === '1') {
+      return 'admin';
+    }
+    return 'questionnaire';
+  });
   const [manualEmbedPreview, setManualEmbedPreview] = useState(false);
 
   const isActualEmbed = useMemo(
@@ -521,7 +526,7 @@ export default function App() {
                         />
                         <div>
                           <div className="text-xs text-[#626262]">
-                            {item.product.brand} · ID {item.product.shoptetPriceId ?? item.product.shoptetCode}
+                            {item.product.brand} · {item.product.packageWeightKg} kg
                           </div>
                           <div className="text-sm font-semibold text-[#000100]">
                             {item.product.name}
@@ -589,11 +594,11 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[6px] text-sm font-semibold text-white bg-[#E65D0E] hover:bg-[#EE8906]"
                 >
-                  <span>Přejít na krmeniprokone.cz</span>
+                  <span>Přejít do košíku na krmeniprokone.cz</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
-                <p className="text-[11px] text-[#626262] leading-snug">
-                  Při vložení přes iframe v Shoptetu tlačítko „Přidat do košíku“ přidá položku přímo do ostrého košíku e-shopu pomocí <code className="font-mono">shoptet.cartShared.addToCart</code>.
+                <p className="text-[11px] text-[#626262] leading-snug text-center">
+                  Originální nizozemská krmiva bez GMO · Rychlá expedice po celé ČR
                 </p>
               </div>
             )}

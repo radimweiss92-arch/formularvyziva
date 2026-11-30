@@ -47,7 +47,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           Katalog krmiv pro koně
         </h1>
         <p className="text-sm text-[#626262] leading-relaxed">
-          Nizozemská krmiva VOERMEESTERS, MASTERS a VENTE bez GMO napojená na pravidlový motor dotazníku i přímé vložení do košíku Shoptetu.
+          Nizozemská krmiva VOERMEESTERS, MASTERS a VENTE bez GMO s možností přímého vložení do košíku.
         </p>
       </div>
 
