@@ -87,19 +87,19 @@ export const HorsePassportCard: React.FC<HorsePassportCardProps> = ({
   const bellyY = isLean ? 45 : isHeavy ? 52 : 48;
 
   return (
-    <aside className="rounded-2xl border border-[#E7DED9] bg-white p-5 sm:p-6 space-y-5">
+    <aside className="rounded-[20px] border border-[#E7DED9] bg-white p-6 sm:p-7 space-y-6 shadow-[0_12px_36px_-16px_rgba(36,28,24,0.08)]">
       {/* Header + Progress */}
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-mono uppercase tracking-wider text-[#E65D0E] font-semibold">
-            Průběžný přehled
+          <span className="font-medium tracking-wide text-[#E65D0E]">
+            Průběžný profil koně
           </span>
           <span className="font-mono font-semibold text-[#000100] tabular-nums">
             {progressPct} %
           </span>
         </div>
 
-        <div className="h-2 w-full rounded-full bg-[#F5EBEA] overflow-hidden">
+        <div className="h-1.5 w-full rounded-full bg-[#F5EBEA] overflow-hidden">
           <motion.div
             className="h-full rounded-full bg-[#E65D0E]"
             initial={false}
@@ -110,17 +110,17 @@ export const HorsePassportCard: React.FC<HorsePassportCardProps> = ({
       </div>
 
       {/* Reactive Equine Silhouette Card */}
-      <div className="rounded-xl bg-[#FBF7F8] border border-[#E7DED9] p-4 flex items-center justify-between gap-4">
+      <div className="rounded-2xl bg-gradient-to-br from-[#FDFBFA] to-[#F5EBEA]/75 border border-[#EFE7E3] p-4 sm:p-5 flex items-center justify-between gap-4">
         <div className="space-y-1 min-w-0">
-          <div className="font-display text-lg font-bold text-[#000100] truncate">
+          <div className="font-display text-lg font-semibold text-[#000100] truncate">
             {horseTitle}
           </div>
           <div className="text-xs text-[#626262] truncate">
             {age ? getOptionLabel(questions, 'q2', age) : 'Věk zatím neuveden'}
             {weight && weight !== 'nevim' ? ` · ${getOptionLabel(questions, 'q3', weight)}` : ''}
           </div>
-          <div className="pt-1 text-xs font-semibold text-[#038439] tabular-nums">
-            Vyhovuje krmiv: <span className="font-mono">{matchingCount}</span> / {inStockTotal}
+          <div className="pt-1.5 text-xs font-medium text-[#038439] tabular-nums">
+            Vyhovuje krmiv: <span className="font-mono font-semibold">{matchingCount}</span> / {inStockTotal}
           </div>
         </div>
 
@@ -132,7 +132,7 @@ export const HorsePassportCard: React.FC<HorsePassportCardProps> = ({
         >
           <svg viewBox="0 0 104 72" fill="none" className="w-full h-full">
             {hasHighWorkload && (
-              <g stroke="#E65D0E" strokeWidth="1.6" strokeLinecap="round" opacity="0.7">
+              <g stroke="#E65D0E" strokeWidth="1.5" strokeLinecap="round" opacity="0.65">
                 <line x1="2" y1="30" x2="14" y2="30" />
                 <line x1="5" y1="37" x2="15" y2="37" />
                 <line x1="1" y1="44" x2="11" y2="44" />
@@ -143,20 +143,20 @@ export const HorsePassportCard: React.FC<HorsePassportCardProps> = ({
                 isHeavy ? 25 : 27
               } 36 ${isLean ? 29 : 28} 28 31C22 33 19 39 18 47L15 54H19L23 46L26 ${bellyY}Z`}
               fill="currentColor"
-              fillOpacity={answeredCount > 0 ? 0.16 : 0.08}
+              fillOpacity={answeredCount > 0 ? 0.15 : 0.08}
               stroke="currentColor"
-              strokeWidth="1.75"
+              strokeWidth="1.65"
               strokeLinejoin="round"
             />
             {isLean && (
-              <g stroke="currentColor" strokeWidth="1.2" opacity="0.55" strokeLinecap="round">
+              <g stroke="currentColor" strokeWidth="1.15" opacity="0.55" strokeLinecap="round">
                 <path d="M36 35 Q37 40 35 43" />
                 <path d="M42 35 Q43 40 41 43" />
                 <path d="M48 35 Q49 40 47 43" />
               </g>
             )}
             {hasHealthFilters && (
-              <circle cx="75" cy="14" r="3.2" fill="#E65D0E" />
+              <circle cx="75" cy="14" r="3" fill="#E65D0E" />
             )}
           </svg>
         </motion.div>
@@ -164,7 +164,7 @@ export const HorsePassportCard: React.FC<HorsePassportCardProps> = ({
 
       {/* Optional Horse Name */}
       <div>
-        <label htmlFor="horse-name-input" className="block text-xs text-[#626262] mb-1">
+        <label htmlFor="horse-name-input" className="block text-xs text-[#626262] mb-1.5">
           Jméno koně (nepovinné)
         </label>
         <input
@@ -173,13 +173,13 @@ export const HorsePassportCard: React.FC<HorsePassportCardProps> = ({
           value={answers.horseName ?? ''}
           onChange={(e) => onUpdateHorseName(e.target.value)}
           placeholder="Např. Baron…"
-          className="w-full px-3.5 py-2 rounded-[6px] border border-[#E7DED9] bg-[#FBF7F8] text-sm text-[#000100] placeholder:text-[#929292] focus:outline-none focus:border-[#E65D0E] focus:bg-white transition-colors"
+          className="w-full px-3.5 py-2.5 rounded-lg border border-[#E7DED9] bg-[#FDFBFA] text-sm text-[#000100] placeholder:text-[#929292] focus:outline-none focus:border-[#E65D0E] focus:bg-white transition-colors"
         />
       </div>
 
       {/* Quiet Key-Value Summary */}
-      <div className="space-y-1.5 text-xs">
-        <div className="flex items-center justify-between py-1.5 border-b border-[#F5EBEA]">
+      <div className="space-y-0.5 text-xs">
+        <div className="flex items-center justify-between py-2.5 border-b border-[#F5EBEA]">
           <span className="text-[#626262]">Kondice</span>
           <span className="font-medium text-[#000100]">
             {condition ? getOptionLabel(questions, 'q5', condition) : '—'}

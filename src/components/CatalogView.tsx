@@ -121,11 +121,11 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
             return (
               <article
                 key={product.id}
-                className="group rounded-xl border border-[#E7DED9] bg-white overflow-hidden hover:border-[#E65D0E]/50 hover:-translate-y-0.5 transition-all duration-150 flex flex-col"
+                className="group rounded-[20px] border border-[#E7DED9] bg-white overflow-hidden shadow-[0_6px_24px_-12px_rgba(36,28,24,0.06)] hover:border-[#E65D0E]/50 hover:shadow-[0_14px_34px_-14px_rgba(36,28,24,0.12)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col"
               >
                 <div
                   onClick={() => onInspectProduct(product)}
-                  className="aspect-[4/3] bg-white overflow-hidden border-b border-[#E7DED9] p-4 flex items-center justify-center cursor-pointer"
+                  className="aspect-[4/3] bg-[#FDFBFA] overflow-hidden border-b border-[#EFE7E3] p-5 flex items-center justify-center cursor-pointer"
                 >
                   <img
                     src={product.imageUrl}

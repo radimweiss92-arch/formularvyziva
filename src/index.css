@@ -10,10 +10,17 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: rgba(230, 93, 14, 0.14);
+    color: #000100;
   }
 }
 

@@ -172,18 +172,18 @@ export const ResultSection: React.FC<ResultSectionProps> = ({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.22, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className={`group rounded-2xl border transition-shadow ${
+                  className={`group rounded-[20px] border transition-shadow ${
                     isPrimary
-                      ? 'bg-white border-[#E65D0E]/55 shadow-sm'
-                      : 'bg-white border-[#E7DED9]'
+                      ? 'bg-white border-[#E65D0E]/45 shadow-[0_12px_36px_-16px_rgba(36,28,24,0.1)]'
+                      : 'bg-white border-[#E7DED9] shadow-[0_8px_24px_-14px_rgba(36,28,24,0.06)]'
                   }`}
                 >
-                  <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                    {/* Official packshot on crisp white surface with object-contain */}
+                  <div className="p-6 sm:p-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+                    {/* Official packshot on crisp warm surface with object-contain */}
                     <button
                       type="button"
                       onClick={() => onInspectProduct(rec.product)}
-                      className="sm:col-span-4 aspect-[4/3] w-full rounded-xl overflow-hidden bg-white border border-[#E7DED9] p-3 flex items-center justify-center cursor-pointer"
+                      className="sm:col-span-4 aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#FDFBFA] border border-[#EFE7E3] p-4 flex items-center justify-center cursor-pointer"
                     >
                       <img
                         src={rec.product.imageUrl}

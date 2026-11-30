@@ -213,16 +213,16 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Copy: Focused 1 CTA + 1 quiet link */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-3">
-                <div className="text-xs font-mono tracking-wider uppercase text-[#E65D0E] font-semibold">
+              <div className="space-y-3.5">
+                <div className="text-xs font-medium tracking-wide text-[#E65D0E]">
                   Výživová poradna · Saint Jan s.r.o.
                 </div>
-                <h1 className="font-display text-4xl sm:text-[46px] font-bold text-[#000100] tracking-tight leading-[1.08] [text-wrap:balance]">
+                <h1 className="font-display text-4xl sm:text-[46px] font-bold text-[#000100] tracking-[-0.025em] leading-[1.08] [text-wrap:balance]">
                   Výživa koně sestavená{' '}
                   <span className="text-[#E65D0E]">přesně na míru</span>
                 </h1>
-                <p className="text-[15px] sm:text-base text-[#383838] leading-relaxed max-w-lg">
-                  Zodpovězte postupně několik krátkých otázek o kondici, zátěži a zdraví vašeho koně. Na závěr ihned uvidíte doporučená nizozemská krmiva VOERMEESTERS, MASTERS a VENTE.
+                <p className="text-[15px] sm:text-base text-[#4A4644] leading-relaxed max-w-lg">
+                  Zodpovězte postupně několik krátkých otázek o kondici, zátěži a zdraví svého koně. Na závěr ihned uvidíte doporučená nizozemská krmiva VOERMEESTERS, MASTERS a VENTE.
                 </p>
               </div>
 
@@ -230,7 +230,7 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                 <button
                   type="button"
                   onClick={scrollToForm}
-                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-[6px] text-sm font-semibold text-white bg-[#E65D0E] hover:bg-[#EE8906] transition-colors cursor-pointer"
+                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-[8px] text-sm font-semibold text-white bg-[#E65D0E] hover:bg-[#EE8906] shadow-[0_8px_20px_-6px_rgba(230,93,14,0.45)] transition-all cursor-pointer"
                 >
                   <span>Sestavit krmný plán</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -238,16 +238,24 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                 <button
                   type="button"
                   onClick={onLoadSample}
-                  className="text-sm font-medium text-[#626262] hover:text-[#000100] underline underline-offset-4 cursor-pointer"
+                  className="text-sm font-medium text-[#626262] hover:text-[#000100] underline underline-offset-4 decoration-[#D8CECA] hover:decoration-[#000100] transition-colors cursor-pointer"
                 >
                   Ukázkový výsledek
                 </button>
               </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#626262]">
+                <span>Bez registrace</span>
+                <span className="text-[#D8CECA]" aria-hidden="true">·</span>
+                <span>Výsledek ihned</span>
+                <span className="text-[#D8CECA]" aria-hidden="true">·</span>
+                <span>Receptury bez GMO</span>
+              </div>
             </div>
 
-            {/* Right Column: Clean Editorial Equine Photograph */}
+            {/* Right Column: Gallery-Framed Editorial Equine Photograph */}
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E7DED9] bg-[#242424]">
+              <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden ring-1 ring-black/8 shadow-[0_24px_60px_-18px_rgba(36,28,24,0.22)] bg-[#242424]">
                 {!heroImgError ? (
                   <img
                     src="/src/assets/images/hero_equestrian_editorial_1796043988321.jpg"
@@ -261,9 +269,9 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                     Výživová poradna krmeniprokone.cz
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-5 right-5 text-xs text-white/90 font-medium">
-                  Originální nizozemská krmiva bez GMO · VOERMEESTERS · MASTERS · VENTE
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
+                <div className="absolute bottom-4 left-5 right-5 text-xs text-white/90 font-medium tracking-wide">
+                  VOERMEESTERS · MASTERS · VENTE
                 </div>
               </div>
             </div>
@@ -319,12 +327,12 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                   key={step.id}
                   type="button"
                   onClick={() => handleSelectStepTab(idx)}
-                  className={`pb-3 pt-1 text-left border-b-2 transition-colors cursor-pointer ${
+                  className={`relative pb-3.5 pt-1 text-left transition-colors cursor-pointer ${
                     isActive
-                      ? 'border-[#E65D0E] text-[#000100]'
+                      ? 'text-[#000100]'
                       : isComplete
-                      ? 'border-[#038439]/50 text-[#000100] hover:border-[#038439]'
-                      : 'border-transparent text-[#626262] hover:text-[#000100]'
+                      ? 'text-[#000100]'
+                      : 'text-[#626262] hover:text-[#000100]'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
@@ -337,6 +345,15 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                   <div className="hidden md:block text-xs font-medium truncate mt-0.5">
                     {step.title}
                   </div>
+                  {isActive ? (
+                    <motion.span
+                      layoutId="stepUnderline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[#E65D0E] rounded-full"
+                    />
+                  ) : isComplete ? (
+                    <span className="absolute inset-x-0 bottom-[-1px] h-[2px] bg-[#038439]/40 rounded-full" />
+                  ) : null}
                 </button>
               );
             })}
@@ -344,11 +361,11 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
         </div>
 
         {/* 12-Col Split: 1 Focused Question Left + Live Profile Summary Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left 7 Cols: Focused Single Question Card */}
           <div className="lg:col-span-7 space-y-5">
             {liveConflicts.length > 0 && (
-              <div className="rounded-xl bg-[#FFF6EB] border border-[#FFC28A] p-4 space-y-1.5">
+              <div className="rounded-2xl bg-[#FFF6EB] border border-[#FFC28A] p-4 space-y-1.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#000100]">
                   <AlertTriangle className="w-4 h-4 text-[#E65D0E] shrink-0" />
                   <span>Upozornění ke kombinaci odpovědí</span>
@@ -371,7 +388,7 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                  className="rounded-2xl border border-[#E7DED9] bg-white p-6 sm:p-8 space-y-6"
+                  className="rounded-[20px] border border-[#E7DED9] bg-white p-6 sm:p-8 shadow-[0_12px_36px_-16px_rgba(36,28,24,0.08)] space-y-6"
                 >
                   {/* Step Sub-Navigation Dots & Counter */}
                   <div className="flex items-center justify-between gap-4">
@@ -560,10 +577,10 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
                                     )
                               }
                               aria-pressed={isSelected}
-                              className={`min-h-[46px] px-4 py-2.5 rounded-xl border text-left text-sm transition-colors duration-150 flex items-center gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65D0E] ${
+                              className={`min-h-[48px] px-4 py-3 rounded-xl border text-left text-sm transition-all duration-150 flex items-center gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65D0E] ${
                                 isSelected
-                                  ? 'bg-[#FFF6EB] border-[#E65D0E] text-[#000100] font-semibold shadow-[0_0_0_1px_#E65D0E]'
-                                  : 'bg-white border-[#E7DED9] text-[#383838] hover:bg-[#FBF7F8] hover:border-[#8F6C59]'
+                                  ? 'bg-[#FFF8F2] border-[#E65D0E] text-[#000100] font-semibold shadow-[0_0_0_1px_#E65D0E,0_6px_18px_-8px_rgba(230,93,14,0.22)]'
+                                  : 'bg-[#FDFBFA] border-[#E7DED9] text-[#383838] hover:bg-white hover:border-[#C5B4AC] hover:shadow-[0_4px_14px_-6px_rgba(36,28,24,0.08)]'
                               }`}
                             >
                               <span
