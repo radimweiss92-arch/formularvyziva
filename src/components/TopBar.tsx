@@ -68,13 +68,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             Katalog krmiv
           </button>
-          <button
-            type="button"
-            onClick={onLoadSample}
-            className={`${navLinkClass(false)} cursor-pointer`}
-          >
-            Ukázkový scénář
-          </button>
         </nav>
 
         {/* Zone 3: 1 primary action */}
@@ -125,16 +118,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             className="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-[#242424] hover:bg-[#FBF7F8]"
           >
             Katalog krmiv
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onLoadSample();
-              setMobileOpen(false);
-            }}
-            className="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-[#242424] hover:bg-[#FBF7F8]"
-          >
-            Ukázkový scénář
           </button>
           <button
             type="button"
