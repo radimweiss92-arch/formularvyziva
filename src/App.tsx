@@ -267,6 +267,21 @@ export default function App() {
     scrollToResult();
   };
 
+  const handleApplyPreset = (presetAnswers: QuestionnaireAnswers, targetStepIndex = 1) => {
+    setAnswers((prev) => ({
+      ...(prev.horseName ? { horseName: prev.horseName } : {}),
+      ...presetAnswers,
+    }));
+    setCurrentStepIndex(targetStepIndex);
+    setHasEvaluated(false);
+    setActiveTab('questionnaire');
+    setTimeout(() => {
+      document
+        .getElementById('dotaznik-formular')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
   const handleResetAll = () => {
     setAnswers({});
     setCurrentStepIndex(0);
@@ -403,6 +418,7 @@ export default function App() {
             onUpdateHorseName={handleUpdateHorseName}
             onEvaluate={handleEvaluate}
             onLoadSample={handleLoadSample}
+            onApplyPreset={handleApplyPreset}
             onResetAll={handleResetAll}
             onInspectProduct={(p) => {
               setInspectCategory(null);

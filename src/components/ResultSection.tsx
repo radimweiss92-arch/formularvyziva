@@ -159,27 +159,41 @@ export const ResultSection: React.FC<ResultSectionProps> = ({
               const qty = getQty(rec.product.id);
               const isAdded = addedProductId === rec.product.id;
 
+              const nutrientBars = [
+                { label: 'Škrob', val: rec.product.starchPct, max: 25, color: 'bg-[#E65D0E]' },
+                { label: 'Cukr', val: rec.product.sugarPct, max: 10, color: 'bg-[#EE8906]' },
+                { label: 'Bílkoviny', val: rec.product.proteinPct, max: 22, color: 'bg-[#8F6C59]' },
+                { label: 'Vláknina', val: rec.product.fiberPct, max: 32, color: 'bg-[#038439]' },
+              ];
+
               return (
-                <div
+                <motion.div
                   key={rec.product.id}
-                  className={`rounded-xl border transition-colors ${
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  className={`group rounded-2xl border transition-shadow ${
                     isPrimary
-                      ? 'bg-white border-[#E65D0E]/50 shadow-sm'
+                      ? 'bg-white border-[#E65D0E]/55 shadow-sm'
                       : 'bg-white border-[#E7DED9]'
                   }`}
                 >
                   <div className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
                     {/* Official packshot on crisp white surface with object-contain */}
-                    <div className="sm:col-span-4 aspect-[4/3] rounded-lg overflow-hidden bg-white border border-[#E7DED9] p-3 flex items-center justify-center">
+                    <button
+                      type="button"
+                      onClick={() => onInspectProduct(rec.product)}
+                      className="sm:col-span-4 aspect-[4/3] w-full rounded-xl overflow-hidden bg-white border border-[#E7DED9] p-3 flex items-center justify-center cursor-pointer"
+                    >
                       <img
                         src={rec.product.imageUrl}
                         alt={rec.product.name}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
                       />
-                    </div>
+                    </button>
 
-                    <div className="sm:col-span-8 space-y-3">
+                    <div className="sm:col-span-8 space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="text-xs text-[#626262]">
                           <span className={`font-semibold ${isPrimary ? 'text-[#E65D0E]' : 'text-[#000100]'}`}>
@@ -214,9 +228,30 @@ export const ResultSection: React.FC<ResultSectionProps> = ({
                         ))}
                       </div>
 
-                      <div className="pt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-[#626262] tabular-nums">
-                        <span>Škrob {rec.product.starchPct.toFixed(1)} %</span>
-                        <span>Cukr {rec.product.sugarPct.toFixed(1)} %</span>
+                      {/* Visual Nutritional Profile Bars */}
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                        {nutrientBars.map((nb) => {
+                          const pct = Math.min(100, Math.max(8, Math.round((nb.val / nb.max) * 100)));
+                          return (
+                            <div key={nb.label} className="space-y-1">
+                              <div className="flex items-center justify-between text-[11px] text-[#626262]">
+                                <span>{nb.label}</span>
+                                <span className="font-mono font-semibold text-[#000100] tabular-nums">
+                                  {nb.val.toFixed(1)} %
+                                </span>
+                              </div>
+                              <div className="h-1.5 w-full rounded-full bg-[#F5EBEA] overflow-hidden">
+                                <div
+                                  className={`h-full rounded-full ${nb.color}`}
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-[#626262] tabular-nums">
                         <span>{rec.product.grainFree ? 'Bez obilovin' : 'S obilovinami'}</span>
                         <span className={rec.product.inStock ? 'text-[#038439] font-medium' : 'text-[#BF0000]'}>
                           {rec.product.inStock ? 'Skladem' : 'Nedostupné'}
@@ -296,7 +331,7 @@ export const ResultSection: React.FC<ResultSectionProps> = ({
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
 
