@@ -338,14 +338,8 @@ export default function App() {
     );
   };
 
-  const handleOpenCartOrConsult = () => {
-    if (cartCount > 0) {
-      setCartDrawerOpen(true);
-    } else {
-      setActiveTab('questionnaire');
-      setHasEvaluated(true);
-      scrollToResult();
-    }
+  const handleOpenCart = () => {
+    setCartDrawerOpen(true);
   };
 
   const handleSaveLead = (lead: Omit<LeadRecord, 'id' | 'createdAt'>) => {
@@ -390,8 +384,7 @@ export default function App() {
           activeTab={activeTab}
           cartCount={cartCount}
           onNavigate={(tab) => setActiveTab(tab)}
-          onLoadSample={handleLoadSample}
-          onOpenCartOrConsult={handleOpenCartOrConsult}
+          onOpenCart={handleOpenCart}
         />
       )}
 
@@ -507,9 +500,26 @@ export default function App() {
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {cart.length === 0 ? (
-                <p className="text-sm text-[#626262] text-center py-10">
-                  Zatím jste nepřidali žádné doporučené krmivo.
-                </p>
+                <div className="text-center py-12 space-y-4">
+                  <p className="text-sm text-[#626262]">
+                    Zatím jste nepřidali žádné doporučené krmivo.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCartDrawerOpen(false);
+                      setActiveTab('questionnaire');
+                      setTimeout(() => {
+                        document
+                          .getElementById('dotaznik-formular')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 60);
+                    }}
+                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] text-xs font-semibold text-white bg-[#E65D0E] hover:bg-[#EE8906] cursor-pointer"
+                  >
+                    Vyplnit dotazník výživy
+                  </button>
+                </div>
               ) : (
                 cart.map((item) => (
                   <div

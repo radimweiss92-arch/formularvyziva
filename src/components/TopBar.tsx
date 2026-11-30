@@ -7,16 +7,14 @@ interface TopBarProps {
   activeTab: ActiveTab;
   cartCount: number;
   onNavigate: (tab: ActiveTab) => void;
-  onLoadSample: () => void;
-  onOpenCartOrConsult: () => void;
+  onOpenCart: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
   activeTab,
   cartCount,
   onNavigate,
-  onLoadSample,
-  onOpenCartOrConsult,
+  onOpenCart,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
@@ -74,17 +72,13 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={onOpenCartOrConsult}
+            onClick={onOpenCart}
             className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-[#E65D0E] hover:bg-[#EE8906] rounded-[6px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#E65D0E]"
           >
-            {cartCount > 0 ? (
-              <>
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span className="tabular-nums">Košík ({cartCount})</span>
-              </>
-            ) : (
-              <span>Konzultace</span>
-            )}
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span className="tabular-nums">
+              {cartCount > 0 ? `Košík (${cartCount})` : 'Košík'}
+            </span>
           </button>
           <button
             type="button"
@@ -122,12 +116,15 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={() => {
-              onOpenCartOrConsult();
+              onOpenCart();
               setMobileOpen(false);
             }}
-            className="w-full mt-2 py-2.5 px-4 rounded-[6px] text-sm font-semibold text-white bg-[#E65D0E]"
+            className="w-full mt-2 py-2.5 px-4 rounded-[6px] text-sm font-semibold text-white bg-[#E65D0E] inline-flex items-center justify-center gap-2"
           >
-            {cartCount > 0 ? `Košík (${cartCount})` : 'Individuální konzultace'}
+            <ShoppingBag className="w-4 h-4" />
+            <span className="tabular-nums">
+              {cartCount > 0 ? `Košík (${cartCount})` : 'Košík'}
+            </span>
           </button>
         </div>
       )}
