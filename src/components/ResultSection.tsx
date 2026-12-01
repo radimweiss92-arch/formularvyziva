@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  FileDown,
   Mail,
   Minus,
   Plus,
@@ -20,11 +21,16 @@ import {
   FeedCategory,
   FeedProduct,
   LeadRecord,
+  QuestionConfig,
+  QuestionnaireAnswers,
 } from '../types/questionnaire';
+import { exportHorseNutritionPdf } from '../utils/pdfExport';
 
 interface ResultSectionProps {
   horseName?: string;
   outcome: EvaluationOutcome;
+  questions: QuestionConfig[];
+  answers: QuestionnaireAnswers;
   onEditAnswers: () => void;
   onResetAll: () => void;
   onInspectProduct: (product: FeedProduct) => void;
@@ -44,6 +50,8 @@ const FORM_LABEL: Record<FeedProduct['form'], string> = {
 export const ResultSection: React.FC<ResultSectionProps> = ({
   horseName,
   outcome,
+  questions,
+  answers,
   onEditAnswers,
   onResetAll,
   onInspectProduct,
@@ -56,6 +64,9 @@ export const ResultSection: React.FC<ResultSectionProps> = ({
   const [showExcluded, setShowExcluded] = useState(false);
   const [emailInput, setEmailInput] = useState('');
   const [emailSent, setEmailSent] = useState(false);
+  const [pdfExporting, setPdfExporting] = useState(false);
+  const [pdfDone, setPdfDone] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
 
   const [consultOpen, setConsultOpen] = useState(outcome.status === 'consult_required');
   const [consultName, setConsultName] = useState('');
@@ -96,6 +107,25 @@ export const ResultSection: React.FC<ResultSectionProps> = ({
     setConsultSubmitted(true);
   };
 
+  const handleExportPdf = async () => {
+    setPdfExporting(true);
+    setPdfError(null);
+    try {
+      await exportHorseNutritionPdf({
+        horseName,
+        outcome,
+        questions,
+        answers,
+      });
+      setPdfDone(true);
+      setTimeout(() => setPdfDone(false), 3000);
+    } catch {
+      setPdfError('PDF se nepodařilo vygenerovat. Zkuste to prosím znovu.');
+    } finally {
+      setPdfExporting(false);
+    }
+  };
+
   return (
     <motion.section
       id="vysledek-doporuceni"
@@ -106,22 +136,48 @@ export const ResultSection: React.FC<ResultSectionProps> = ({
       aria-live="polite"
     >
       <div className="max-w-4xl mx-auto space-y-7">
-        {/* Header block */}
-        <div className="space-y-2.5">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#E65D0E] font-semibold">
-            Vyhodnocení dotazníku · {outcome.evaluatedAt}
+        {/* Header block with PDF export */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2.5">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#E65D0E] font-semibold">
+              Vyhodnocení dotazníku · {outcome.evaluatedAt}
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#000100] tracking-tight [text-wrap:balance]">
+              {horseName ? `Doporučení pro koně ${horseName}` : 'Doporučení pro vašeho koně'}
+            </h2>
+            {outcome.profileHighlights.length > 0 && (
+              <p className="text-sm text-[#626262] leading-relaxed">
+                Zadaný profil:{' '}
+                <span className="text-[#000100] font-medium">
+                  {outcome.profileHighlights.join(' · ')}
+                </span>
+              </p>
+            )}
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#000100] tracking-tight [text-wrap:balance]">
-            {horseName ? `Doporučení pro koně ${horseName}` : 'Doporučení pro vašeho koně'}
-          </h2>
-          {outcome.profileHighlights.length > 0 && (
-            <p className="text-sm text-[#626262] leading-relaxed">
-              Zadaný profil:{' '}
-              <span className="text-[#000100] font-medium">
-                {outcome.profileHighlights.join(' · ')}
-              </span>
-            </p>
-          )}
+
+          <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleExportPdf}
+              disabled={pdfExporting}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] border border-[#D8CECA] bg-white hover:border-[#E65D0E] hover:text-[#E65D0E] text-sm font-semibold text-[#000100] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+            >
+              {pdfDone ? (
+                <>
+                  <Check className="w-4 h-4 text-[#038439]" />
+                  <span className="text-[#038439]">PDF staženo</span>
+                </>
+              ) : (
+                <>
+                  <FileDown className="w-4 h-4 text-[#E65D0E]" />
+                  <span>{pdfExporting ? 'Generuji PDF…' : 'Exportovat jako PDF'}</span>
+                </>
+              )}
+            </button>
+            {pdfError && (
+              <span className="text-xs text-[#BF0000]">{pdfError}</span>
+            )}
+          </div>
         </div>
 
         {/* Conflict & Safety Warnings */}

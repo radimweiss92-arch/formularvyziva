@@ -30,8 +30,6 @@ import {
 } from './utils/shoptetBridge';
 
 const STORAGE_KEYS = {
-  answers: 'kpk_answers_v1',
-  step: 'kpk_step_v1',
   products: 'kpk_products_v3',
   rules: 'kpk_rules_v1',
   questions: 'kpk_questions_v1',
@@ -69,12 +67,8 @@ export default function App() {
   );
   const embedMode = isActualEmbed || manualEmbedPreview;
 
-  const [answers, setAnswers] = useState<QuestionnaireAnswers>(() =>
-    readStorage(STORAGE_KEYS.answers, {})
-  );
-  const [currentStepIndex, setCurrentStepIndex] = useState<number>(() =>
-    readStorage(STORAGE_KEYS.step, 0)
-  );
+  const [answers, setAnswers] = useState<QuestionnaireAnswers>({});
+  const [currentStepIndex, setCurrentStepIndex] = useState<number>(0);
   const [products, setProducts] = useState<FeedProduct[]>(() =>
     readStorage(STORAGE_KEYS.products, DEFAULT_PRODUCTS)
   );
@@ -99,22 +93,7 @@ export default function App() {
   const [inspectProduct, setInspectProduct] = useState<FeedProduct | null>(null);
   const [inspectCategory, setInspectCategory] = useState<FeedCategory | null>(null);
 
-  // Persist state in localStorage
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.answers, JSON.stringify(answers));
-    } catch {
-      // ignore
-    }
-  }, [answers]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.step, JSON.stringify(currentStepIndex));
-    } catch {
-      // ignore
-    }
-  }, [currentStepIndex]);
+  // Persist catalog, rules, questions, leads and cart in localStorage
 
   useEffect(() => {
     try {

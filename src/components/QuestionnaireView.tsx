@@ -258,8 +258,8 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
               <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden ring-1 ring-black/8 shadow-[0_24px_60px_-18px_rgba(36,28,24,0.22)] bg-[#242424]">
                 {!heroImgError ? (
                   <img
-                    src="/src/assets/images/hero_equestrian_editorial_1796043988321.jpg"
-                    alt="Kůň v optimální kondici na ranní pastvě — výživová poradna krmeniprokone.cz"
+                    src="/src/assets/images/hero_krmeniprokone_stable_1796051804050.jpg"
+                    alt="Kůň u dřevěné stáje při zlaté hodince — výživová poradna krmeniprokone.cz"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgError(true)}
                     className="w-full h-full object-cover object-center"
@@ -699,6 +699,8 @@ export const QuestionnaireView: React.FC<QuestionnaireViewProps> = ({
           <ResultSection
             horseName={horseDisplayName}
             outcome={outcome}
+            questions={questions}
+            answers={answers}
             onEditAnswers={handleEditAnswers}
             onResetAll={() => {
               onResetAll();
